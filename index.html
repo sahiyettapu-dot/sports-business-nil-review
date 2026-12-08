@@ -1,0 +1,1069 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+    <meta charset="UTF-">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Interactive educational study module covering Sports Business Law, NFLPA Group Licensing, Collegiate NIL Economics, and landmark Supreme Court precedents.">
+    <meta name="keywords" content="Sports Business, NIL Law, NFLPA Licensing, Sports Economics, Study Guide, Case Study Review, Education">
+    <title>Sports Business & NIL Law — Interactive Study Module</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts: Inter & Chakra Petch for clean data/metric readouts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:ital,wght@0,600;0,700;1,700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome for Academic, Legal & Sports Business Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <!-- Canvas Confetti for Academic Mastery Celebration -->
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+    <!-- Custom Tailwind Configuration & Keyframe Animations -->
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        metric: ['Chakra Petch', 'sans-serif'],
+                    },
+                    colors: {
+                        campus: {
+                            950: '#070b14',
+                            900: '#0f172a',
+                            800: '#1e293b',
+                            700: '#334155',
+                        },
+                        emeraldBiz: {
+                            400: '#34d399',
+                            500: '#10b981',
+                            600: '#059669',
+                        },
+                        gold: {
+                            400: '#fbbf24',
+                            500: '#f59e0b',
+                        },
+                        academicBlue: {
+                            400: '#60a5fa',
+                            500: '#3b82f6',
+                            600: '#2563eb',
+                        }
+                    },
+                    animation: {
+                        'pulse-fast': 'pulse 1s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                        'slide-up': 'slideUp 0.35s ease-out forwards',
+                        'shake': 'shake 0.4s cubic-bezier(.36,.07,.19,.97) both',
+                    },
+                    keyframes: {
+                        slideUp: {
+                            '0%': { opacity: '0', transform: 'translateY(14px)' },
+                            '100%': { opacity: '1', transform: 'translateY(0)' },
+                        },
+                        shake: {
+                            '10%, 90%': { transform: 'translate3d(-2px, 0, 0)' },
+                            '20%, 80%': { transform: 'translate3d(4px, 0, 0)' },
+                            '30%, 50%, 70%': { transform: 'translate3d(-6px, 0, 0)' },
+                            '40%, 60%': { transform: 'translate3d(6px, 0, 0)' }
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Subtle collegiate academic grid background */
+        body {
+            background-color: #070b14;
+            background-image: 
+                radial-gradient(circle at 15% 15%, rgba(16, 185, 129, 0.08) 0%, transparent 45%),
+                radial-gradient(circle at 85% 85%, rgba(59, 130, 246, 0.08) 0%, transparent 45%),
+                linear-gradient(rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
+            background-size: 100% 100%, 100% 100%, 36px 36px, 36px 36px;
+        }
+        
+        /* Custom scrollbar */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #0f172a; }
+        ::-webkit-scrollbar-thumb { background: #334155; border-radius: 9999px; }
+        ::-webkit-scrollbar-thumb:hover { background: #475569; }
+    </style>
+</head>
+<body class="text-slate-100 min-h-screen flex flex-col font-sans antialiased selection:bg-emeraldBiz-500 selection:text-campus-950">
+
+    <!-- Top Academic Navigation Header -->
+    <header class="sticky top-0 z-40 bg-campus-950/90 backdrop-blur-md border-b border-slate-800/80">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
+            <!-- Course / Module Identity -->
+            <button onclick="resetToHome()" class="flex items-center gap-3 group text-left focus:outline-none">
+                <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-emeraldBiz-400 to-emerald-600 flex items-center justify-center text-campus-950 shadow-lg shadow-emeraldBiz-500/20 group-hover:scale-105 transition-transform">
+                    <i class="fa-solid fa-scale-balanced text-lg"></i>
+                </div>
+                <div>
+                    <span class="font-metric font-bold text-lg sm:text-xl tracking-wider text-white block leading-none">SPORTS BUSINESS & <span class="text-emeraldBiz-400">NIL LAW</span></span>
+                    <span class="text-[11px] uppercase tracking-widest text-slate-400 font-semibold">Interactive Study Module</span>
+                </div>
+            </button>
+
+            <!-- Live Mastery Metrics Pill -->
+            <div class="flex items-center gap-2 sm:gap-4">
+                <div id="header-best-mastery" class="hidden sm:flex items-center gap-2 bg-campus-900/90 border border-slate-800 px-3 py-1.5 rounded-xl text-xs font-semibold text-slate-300">
+                    <i class="fa-solid fa-award text-gold-400"></i>
+                    <span>BEST ASSESSMENT: <strong id="best-mastery-display" class="text-white font-metric text-sm">0</strong></span>
+                </div>
+                <div id="live-hud" class="hidden flex items-center gap-2 sm:gap-3 bg-campus-900 border border-slate-700/80 px-3 py-1.5 rounded-xl shadow-inner">
+                    <div class="flex items-center gap-1.5 text-xs font-bold text-emeraldBiz-400" title="Mastery Points">
+                        <i class="fa-solid fa-graduation-cap"></i>
+                        <span id="hud-mastery" class="font-metric text-sm sm:text-base">0</span>
+                    </div>
+                    <div class="h-4 w-[1px] bg-slate-700"></div>
+                    <div class="flex items-center gap-1 text-xs font-bold text-amber-400" title="Consecutive Correct">
+                        <i class="fa-solid fa-check-double"></i>
+                        <span id="hud-consecutive" class="font-metric text-sm sm:text-base">0</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content Container -->
+    <main class="flex-grow max-w-5xl w-full mx-auto px-4 sm:px-6 py-6 sm:py-10 flex flex-col justify-center">
+
+        <!-- ==================== VIEW 1: CURRICULUM & UNIT HUB ==================== -->
+        <section id="view-home" class="animate-slide-up space-y-8">
+            <!-- Academic Overview Banner -->
+            <div class="relative overflow-hidden rounded-3xl bg-gradient-to-br from-campus-900 via-campus-900 to-slate-950 border border-slate-800 p-6 sm:p-10 shadow-2xl">
+                <div class="absolute -right-12 -top-12 w-56 h-56 bg-emeraldBiz-500/10 rounded-full blur-3xl pointer-events-none"></div>
+                <div class="absolute -left-12 -bottom-12 w-56 h-56 bg-academicBlue-500/10 rounded-full blur-3xl pointer-events-none"></div>
+                
+                <div class="relative z-10 flex flex-col md:flex-row md:items-center justify-between gap-6">
+                    <div class="space-y-3 max-w-2xl">
+                        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emeraldBiz-500/10 border border-emeraldBiz-500/30 text-emeraldBiz-400 text-xs font-bold uppercase tracking-wider">
+                            <span class="w-2 h-2 rounded-full bg-emeraldBiz-400"></span>
+                            NFLPA Licensing, Collegiate Economics & Landmark Legal Precedents
+                        </div>
+                        <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight text-white leading-tight">
+                            Collegiate NIL Economics to <span class="text-transparent bg-clip-text bg-gradient-to-r from-emeraldBiz-400 to-academicBlue-400">Professional Licensing.</span>
+                        </h1>
+                        <p class="text-slate-400 text-sm sm:text-base leading-relaxed">
+                            Interactive knowledge check examining collegiate Name, Image, and Likeness (NIL) valuations, NFLPA collective group licensing agreements, antitrust court rulings, and NFL Draft rookie wage economics.
+                        </p>
+                    </div>
+
+                    <!-- Timed Exam Mode Toggle Card -->
+                    <div class="bg-campus-950/85 border border-slate-800 rounded-2xl p-4 sm:p-5 flex flex-col justify-between min-w-[250px] shrink-0">
+                        <div class="flex items-center justify-between mb-2">
+                            <span class="text-xs font-bold uppercase tracking-wider text-slate-400 flex items-center gap-1.5">
+                                <i class="fa-solid fa-stopwatch text-amber-400"></i> Timed Exam Mode
+                            </span>
+                            <label class="relative inline-flex items-center cursor-pointer">
+                                <input type="checkbox" id="timed-exam-toggle" class="sr-only peer" checked>
+                                <div class="w-11 h-6 bg-slate-700 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-emeraldBiz-500"></div>
+                            </label>
+                        </div>
+                        <p id="timed-mode-desc" class="text-xs text-slate-400 leading-relaxed">
+                            <strong class="text-slate-200">20s Assessment Timer ON:</strong> Prompt responses earn up to +50 efficiency mastery points.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Curriculum Module Selection Grid -->
+            <div>
+                <div class="flex items-center justify-between mb-4">
+                    <h2 class="font-metric text-lg sm:text-xl font-bold uppercase tracking-wider text-slate-200 flex items-center gap-2">
+                        <i class="fa-solid fa-book-open text-emeraldBiz-400"></i> Select Case Study Module
+                    </h2>
+                    <span class="text-xs text-slate-400 font-medium">8 Case Questions Per Assessment</span>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+                    <!-- Module 1: Comprehensive Review -->
+                    <button onclick="startAssessment('all')" class="group relative text-left bg-campus-900/90 hover:bg-campus-800/90 border border-slate-800 hover:border-emeraldBiz-500/60 rounded-2xl p-5 transition-all duration-200 hover:-translate-y-1 shadow-lg">
+                        <div class="flex items-start justify-between mb-4">
+                            <div class="w-12 h-12 rounded-xl bg-emeraldBiz-500/15 border border-emeraldBiz-500/30 flex items-center justify-center text-emeraldBiz-400 text-xl group-hover:scale-110 transition-transform">
+                                <i class="fa-solid fa-award"></i>
+                            </div>
+                            <span class="px-2.5 py-1 rounded-lg bg-emeraldBiz-500/15 text-emeraldBiz-400 text-[11px] font-bold uppercase tracking-wider">Core Unit</span>
+                        </div>
+                        <h3 class="text-lg font-bold text-white group-hover:text-emeraldBiz-400 transition-colors">All-Pro Comprehensive Review</h3>
+                        <p class="text-xs text-slate-400 mt-1.5 leading-relaxed">Full curriculum knowledge check spanning collegiate NIL valuations, NFLPA licensing rules, and Supreme Court precedents.</p>
+                    </button>
+
+                    <!-- Module 2: NFL Stars & Collegiate NIL Valuation -->
+                    <button onclick="startAssessment('stars')" class="group relative text-left bg-campus-900/90 hover:bg-campus-800/90 border border-slate-800 hover:border-amber-400/60 rounded-2xl p-5 transition-all duration-200 hover:-translate-y-1 shadow-lg">
+                        <div class="flex items-start justify-between mb-4">
+                            <div class="w-12 h-12 rounded-xl bg-amber-500/15 border border-amber-500/30 flex items-center justify-center text-amber-400 text-xl group-hover:scale-110 transition-transform">
+                                <i class="fa-solid fa-chart-line"></i>
+                            </div>
+                            <span class="px-2.5 py-1 rounded-lg bg-slate-800 text-slate-300 text-[11px] font-bold uppercase tracking-wider">Case Studies</span>
+                        </div>
+                        <h3 class="text-lg font-bold text-white group-hover:text-amber-400 transition-colors">NFL Stars & Collegiate NIL Valuation</h3>
+                        <p class="text-xs text-slate-400 mt-1.5 leading-relaxed">Case studies on Bryce Young, Bijan Robinson, Caleb Williams, Travis Hunter, and commercial brand endorsements.</p>
+                    </button>
+
+                    <!-- Module 3: NFLPA & Rookie Group Licensing -->
+                    <button onclick="startAssessment('nflpa')" class="group relative text-left bg-campus-900/90 hover:bg-campus-800/90 border border-slate-800 hover:border-academicBlue-400/60 rounded-2xl p-5 transition-all duration-200 hover:-translate-y-1 shadow-lg">
+                        <div class="flex items-start justify-between mb-4">
+                            <div class="w-12 h-12 rounded-xl bg-academicBlue-500/15 border border-academicBlue-500/30 flex items-center justify-center text-academicBlue-400 text-xl group-hover:scale-110 transition-transform">
+                                <i class="fa-solid fa-file-contract"></i>
+                            </div>
+                            <span class="px-2.5 py-1 rounded-lg bg-slate-800 text-slate-300 text-[11px] font-bold uppercase tracking-wider">CBA & Labor</span>
+                        </div>
+                        <h3 class="text-lg font-bold text-white group-hover:text-academicBlue-400 transition-colors">NFLPA & Rookie Group Licensing</h3>
+                        <p class="text-xs text-slate-400 mt-1.5 leading-relaxed">NFLPA Group Licensing thresholds, NFL Properties trademark restrictions, and CBA salary cap rules.</p>
+                    </button>
+
+                    <!-- Module 4: Landmark Gridiron Legal Cases -->
+                    <button onclick="startAssessment('lawsuits')" class="group relative text-left bg-campus-900/90 hover:bg-campus-800/90 border border-slate-800 hover:border-purple-400/60 rounded-2xl p-5 transition-all duration-200 hover:-translate-y-1 shadow-lg">
+                        <div class="flex items-start justify-between mb-4">
+                            <div class="w-12 h-12 rounded-xl bg-purple-500/15 border border-purple-500/30 flex items-center justify-center text-purple-400 text-xl group-hover:scale-110 transition-transform">
+                                <i class="fa-solid fa-gavel"></i>
+                            </div>
+                            <span class="px-2.5 py-1 rounded-lg bg-slate-800 text-slate-300 text-[11px] font-bold uppercase tracking-wider">Antitrust Law</span>
+                        </div>
+                        <h3 class="text-lg font-bold text-white group-hover:text-purple-400 transition-colors">Landmark Gridiron Legal Cases</h3>
+                        <p class="text-xs text-slate-400 mt-1.5 leading-relaxed">Sam Keller, Ryan Hart, NCAA v. Alston (2021), Reggie Bush's Heisman reinstatement, and House v. NCAA.</p>
+                    </button>
+
+                    <!-- Module 5: Draft Economics & EA Sports Licensing -->
+                    <button onclick="startAssessment('draft')" class="group relative text-left bg-campus-900/90 hover:bg-campus-800/90 border border-slate-800 hover:border-rose-400/60 rounded-2xl p-5 transition-all duration-200 hover:-translate-y-1 shadow-lg sm:col-span-2 lg:col-span-2">
+                        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                            <div class="space-y-1.5">
+                                <div class="flex items-center gap-3 mb-2">
+                                    <div class="w-11 h-11 rounded-xl bg-rose-500/15 border border-rose-500/30 flex items-center justify-center text-rose-400 text-lg group-hover:scale-110 transition-transform">
+                                        <i class="fa-solid fa-building-columns"></i>
+                                    </div>
+                                    <span class="px-2.5 py-1 rounded-lg bg-rose-500/10 text-rose-400 text-[11px] font-bold uppercase tracking-wider">Market Economics</span>
+                                </div>
+                                <h3 class="text-lg font-bold text-white group-hover:text-rose-400 transition-colors">Draft Economics & EA Sports Licensing</h3>
+                                <p class="text-xs text-slate-400 leading-relaxed max-w-xl">Analyze how collegiate NIL incentives influence early NFL Draft declarations, the 11,000+ athlete opt-in model for EA Sports College Football 25, and pre-draft agency representation.</p>
+                            </div>
+                            <div class="shrink-0 self-start sm:self-center">
+                                <span class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-slate-800 group-hover:bg-rose-500 group-hover:text-campus-950 text-xs font-bold transition-colors">
+                                    Begin Review <i class="fa-solid fa-arrow-right"></i>
+                                </span>
+                            </div>
+                        </div>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== VIEW 2: ACTIVE KNOWLEDGE CHECK ==================== -->
+        <section id="view-assessment" class="hidden animate-slide-up max-w-3xl w-full mx-auto space-y-5">
+            <!-- Top Progress & Timer Bar -->
+            <div class="bg-campus-900/90 border border-slate-800 rounded-2xl p-4 shadow-lg">
+                <div class="flex items-center justify-between text-xs font-bold uppercase tracking-wider text-slate-400 mb-2.5">
+                    <span id="module-category-badge" class="text-emeraldBiz-400 flex items-center gap-1.5">
+                        <i class="fa-solid fa-book-open"></i> ALL-PRO COMPREHENSIVE REVIEW
+                    </span>
+                    <span>QUESTION <strong id="question-counter" class="text-white font-metric text-sm">1 / 8</strong></span>
+                </div>
+
+                <!-- Overall Question Progress Bar -->
+                <div class="w-full h-2 bg-campus-950 rounded-full overflow-hidden">
+                    <div id="progress-bar" class="h-full bg-gradient-to-r from-emeraldBiz-500 to-academicBlue-400 transition-all duration-300 rounded-full" style="width: 12.5%"></div>
+                </div>
+
+                <!-- Exam Timer Bar (Visible only when Timed Exam Mode is active) -->
+                <div id="timer-container" class="mt-3 pt-3 border-t border-slate-800/80 flex items-center gap-3">
+                    <i class="fa-solid fa-clock text-amber-400 text-xs"></i>
+                    <div class="flex-grow h-2 bg-campus-950 rounded-full overflow-hidden">
+                        <div id="timer-bar" class="h-full bg-amber-400 transition-all duration-100 linear rounded-full" style="width: 100%"></div>
+                    </div>
+                    <span id="timer-text" class="font-metric font-bold text-sm text-amber-400 w-8 text-right">20s</span>
+                </div>
+            </div>
+
+            <!-- Question Card -->
+            <div id="question-card" class="bg-campus-900 border border-slate-800 rounded-3xl p-6 sm:p-8 shadow-2xl space-y-6">
+                <div class="space-y-3">
+                    <div class="inline-flex items-center gap-2 px-2.5 py-1 rounded-md bg-slate-800/90 text-slate-300 text-[11px] font-semibold uppercase tracking-wider">
+                        <span id="question-tag">Case Study</span>
+                    </div>
+                    <h2 id="question-text" class="text-xl sm:text-2xl font-bold text-white leading-snug">
+                        Loading study question...
+                    </h2>
+                </div>
+
+                <!-- Options Container -->
+                <div id="options-container" class="grid grid-cols-1 gap-3">
+                    <!-- Dynamic Answer Buttons Injected Here -->
+                </div>
+
+                <!-- Case Study Explanation Box (Revealed after answering) -->
+                <div id="explanation-box" class="hidden rounded-2xl p-4 sm:p-5 border transition-all duration-300 space-y-3">
+                    <div class="flex items-start gap-3">
+                        <div id="explanation-icon" class="w-8 h-8 rounded-lg flex items-center justify-center shrink-0 mt-0.5 text-sm"></div>
+                        <div class="space-y-1">
+                            <h4 id="explanation-title" class="font-bold text-sm uppercase tracking-wider">Case Study Note</h4>
+                            <p id="explanation-text" class="text-xs sm:text-sm text-slate-300 leading-relaxed"></p>
+                        </div>
+                    </div>
+                    <div class="pt-2 flex justify-end">
+                        <button id="next-btn" onclick="nextQuestion()" class="w-full sm:w-auto px-6 py-3 rounded-xl bg-emeraldBiz-500 hover:bg-emeraldBiz-400 text-campus-950 font-bold text-sm transition-all flex items-center justify-center gap-2 shadow-lg shadow-emeraldBiz-500/20">
+                            <span>Next Question</span>
+                            <i class="fa-solid fa-arrow-right"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== VIEW 3: STUDY SUMMARY REPORT ==================== -->
+        <section id="view-results" class="hidden animate-slide-up max-w-2xl w-full mx-auto">
+            <div class="bg-campus-900 border border-slate-800 rounded-3xl p-6 sm:p-10 shadow-2xl text-center space-y-6 relative overflow-hidden">
+                <div class="absolute top-0 inset-x-0 h-1.5 bg-gradient-to-r from-emeraldBiz-400 via-gold-400 to-academicBlue-400"></div>
+
+                <!-- Academic Standing Badge -->
+                <div class="space-y-2">
+                    <div id="result-badge-icon" class="w-20 h-20 mx-auto rounded-2xl bg-gradient-to-br from-gold-400 to-amber-600 flex items-center justify-center text-campus-950 text-3xl shadow-xl shadow-amber-500/20 mb-3">
+                        <i class="fa-solid fa-graduation-cap"></i>
+                    </div>
+                    <span id="result-tier-tag" class="inline-block px-3 py-1 rounded-full bg-emeraldBiz-500/15 border border-emeraldBiz-500/30 text-emeraldBiz-400 text-xs font-bold uppercase tracking-widest">
+                        HONORS DISTINCTION
+                    </span>
+                    <h2 id="result-headline" class="text-2xl sm:text-4xl font-extrabold text-white">Module Complete!</h2>
+                    <p id="result-subtext" class="text-slate-400 text-sm max-w-md mx-auto">
+                        You demonstrated strong comprehension of collegiate NIL valuations and NFLPA licensing regulations.
+                    </p>
+                </div>
+
+                <!-- 3-Column Assessment Summary -->
+                <div class="grid grid-cols-3 gap-3 sm:gap-4 bg-campus-950/90 border border-slate-800/90 rounded-2xl p-4 sm:p-5">
+                    <div>
+                        <span class="text-[11px] uppercase tracking-wider text-slate-400 font-semibold block">Mastery Points</span>
+                        <span id="final-mastery" class="font-metric text-2xl sm:text-3xl font-bold text-emeraldBiz-400">0</span>
+                    </div>
+                    <div class="border-x border-slate-800">
+                        <span class="text-[11px] uppercase tracking-wider text-slate-400 font-semibold block">Accuracy</span>
+                        <span id="final-accuracy" class="font-metric text-2xl sm:text-3xl font-bold text-white">0%</span>
+                    </div>
+                    <div>
+                        <span class="text-[11px] uppercase tracking-wider text-slate-400 font-semibold block">Consecutive</span>
+                        <span id="final-consecutive" class="font-metric text-2xl sm:text-3xl font-bold text-amber-400">0</span>
+                    </div>
+                </div>
+
+                <!-- Action Buttons -->
+                <div class="flex flex-col sm:flex-row items-center justify-center gap-3 pt-2">
+                    <button onclick="copySummaryReport()" class="w-full sm:w-auto px-6 py-3.5 rounded-xl bg-academicBlue-600 hover:bg-academicBlue-500 text-white font-bold text-sm transition-all flex items-center justify-center gap-2 shadow-lg shadow-academicBlue-600/20">
+                        <i class="fa-solid fa-clipboard-check"></i>
+                        <span>Copy Study Summary</span>
+                    </button>
+                    <button onclick="restartSameModule()" class="w-full sm:w-auto px-6 py-3.5 rounded-xl bg-emeraldBiz-500 hover:bg-emeraldBiz-400 text-campus-950 font-bold text-sm transition-all flex items-center justify-center gap-2 shadow-lg shadow-emeraldBiz-500/20">
+                        <i class="fa-solid fa-rotate-right"></i>
+                        <span>Retake Module</span>
+                    </button>
+                    <button onclick="resetToHome()" class="w-full sm:w-auto px-6 py-3.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 font-bold text-sm transition-all flex items-center justify-center gap-2">
+                        <i class="fa-solid fa-layer-group"></i>
+                        <span>All Modules</span>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Custom Toast Notification Box -->
+    <div id="toast-box" class="fixed bottom-5 right-5 z-50 transform translate-y-20 opacity-0 transition-all duration-300 pointer-events-none">
+        <div class="bg-campus-800 border border-emeraldBiz-500/50 text-white px-4 py-3 rounded-xl shadow-2xl flex items-center gap-3 text-sm font-semibold">
+            <i class="fa-solid fa-circle-check text-emeraldBiz-400 text-base"></i>
+            <span id="toast-message">Study summary report copied to clipboard!</span>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="border-t border-slate-800/60 py-5 text-center text-xs text-slate-500">
+        <div class="max-w-5xl mx-auto px-4 flex flex-col sm:flex-row items-center justify-between gap-2">
+            <span>Sports Business & NIL Law &bull; Interactive Educational Study Module</span>
+            <span>Curriculum Resource: Collegiate Economics, Antitrust Law & NFLPA Licensing</span>
+        </div>
+    </footer>
+
+    <!-- Application Logic & Case Study Question Bank -->
+    <script>
+        // ==========================================
+        // 1. SPORTS BUSINESS & NIL LAW QUESTION BANK
+        // ==========================================
+        const STUDY_QUESTION_BANK = [
+            // --- MODULE: NFL STARS & COLLEGIATE NIL VALUATION ('stars') ---
+            {
+                id: 1,
+                category: 'stars',
+                tag: "NFL Stars & Collegiate NIL Valuation",
+                question: "Before being drafted No. 1 overall by the Carolina Panthers in 2023, Alabama QB Bryce Young famously signed which landmark NIL endorsement deal in 2021?",
+                options: [
+                    "Dr Pepper's Fansville campaign",
+                    "State Farm's 'Mahomes & Young' spots",
+                    "Gatorade's first college football deal",
+                    "Nike's signature cleat line"
+                ],
+                correctIndex: 0,
+                explanation: "Bryce Young became the first college football player featured in Dr Pepper's national 'Fansville' commercials in 2021, helping push his pre-draft NIL valuation past $3.5 million."
+            },
+            {
+                id: 2,
+                category: 'stars',
+                tag: "NFL Stars & Collegiate NIL Valuation",
+                question: "Which former Texas running back—drafted 8th overall by the Atlanta Falcons in 2023—launched his own gourmet mustard brand called 'Bijan Mustardson' via NIL?",
+                options: [
+                    "Jahmyr Gibbs",
+                    "Bijan Robinson",
+                    "Jonathon Brooks",
+                    "Roschon Johnson"
+                ],
+                correctIndex: 1,
+                explanation: "Bijan Robinson leveraged NIL rights at the University of Texas to launch his own consumer product line ('Bijan Mustardson') alongside commercial partnerships with Lamborghini Austin and Rhoback."
+            },
+            {
+                id: 3,
+                category: 'stars',
+                tag: "NFL Stars & Collegiate NIL Valuation",
+                question: "Before the Chicago Bears selected him No. 1 overall in the 2024 NFL Draft, USC QB Caleb Williams partnered with which major fast-food chain on national commercials?",
+                options: [
+                    "Wendy's",
+                    "Taco Bell",
+                    "Subway",
+                    "Chipotle"
+                ],
+                correctIndex: 0,
+                explanation: "Caleb Williams appeared in national Wendy's advertisements during his Heisman-winning season at USC, alongside national brand partnerships with Beats by Dre, Nissan, and AT&T."
+            },
+            {
+                id: 4,
+                category: 'stars',
+                tag: "NFL Stars & Collegiate NIL Valuation",
+                question: "Which two-way Colorado Buffaloes standout and 2025 top NFL Draft prospect signed major NIL agreements with Celsius, United Airlines, and EA Sports College Football 25?",
+                options: [
+                    "Travis Hunter",
+                    "Shedeur Sanders",
+                    "Xavier Legette",
+                    "Marvin Harrison Jr."
+                ],
+                correctIndex: 0,
+                explanation: "Heisman Trophy winner Travis Hunter emerged as one of collegiate athletics' highest-valued endorsers, serving as a cover athlete for EA Sports College Football 25 prior to entering the NFL."
+            },
+            {
+                id: 5,
+                category: 'stars',
+                tag: "NFL Stars & Collegiate NIL Valuation",
+                question: "Which former Ohio State wide receiver—drafted 4th overall by the Arizona Cardinals in 2024—initially declined to sign the standard NFLPA group licensing agreement as a rookie?",
+                options: [
+                    "Garrett Wilson",
+                    "Jaxon Smith-Njigba",
+                    "Marvin Harrison Jr.",
+                    "Chris Olave"
+                ],
+                correctIndex: 2,
+                explanation: "Marvin Harrison Jr. delayed signing the standard NFLPA group licensing agreement during his rookie offseason—temporarily keeping his jersey off official NFL retail platforms—while resolving prior apparel and trading card contracts."
+            },
+            {
+                id: 6,
+                category: 'stars',
+                tag: "NFL Stars & Collegiate NIL Valuation",
+                question: "Which current NFL quarterback partnered with Barstool Sports' 'Bussin' With The Boys' and Hellmann's Mayonnaise while starring at Kentucky before being drafted by the Tennessee Titans?",
+                options: [
+                    "Will Levis",
+                    "Malik Willis",
+                    "Hendon Hooker",
+                    "Anthony Richardson"
+                ],
+                correctIndex: 0,
+                explanation: "Will Levis converted a viral social media trend into a lifetime supply endorsement contract with Hellmann's Mayonnaise prior to entering the NFL with the Tennessee Titans."
+            },
+            {
+                id: 7,
+                category: 'stars',
+                tag: "NFL Stars & Collegiate NIL Valuation",
+                question: "During his time at Florida State prior to being drafted by the Los Angeles Rams, defensive end Jared Verse participated in an NIL campaign with which audio brand?",
+                options: [
+                    "Beats by Dre",
+                    "Rolex",
+                    "Ford Motor Company",
+                    "Bose"
+                ],
+                correctIndex: 0,
+                explanation: "Jared Verse was selected for Beats by Dre's 'Beats Elite' roster of collegiate student-athletes, participating in national marketing campaigns prior to winning NFL Defensive Rookie of the Year."
+            },
+
+            // --- MODULE: NFLPA & ROOKIE GROUP LICENSING ('nflpa') ---
+            {
+                id: 8,
+                category: 'nflpa',
+                tag: "NFLPA & Rookie Group Licensing",
+                question: "What is the minimum number of NFL players that must be included in a product or campaign to qualify under the NFLPA's Group Licensing Agreement?",
+                options: [
+                    "3 or more players",
+                    "6 or more players",
+                    "10 or more players",
+                    "11 players (a full offense/defense)"
+                ],
+                correctIndex: 1,
+                explanation: "Under the NFLPA Group Licensing Program, any licensing program featuring 6 or more active NFL players is collectively managed by NFL Players Inc., whereas agreements with 5 or fewer are negotiated individually."
+            },
+            {
+                id: 9,
+                category: 'nflpa',
+                tag: "NFLPA & Rookie Group Licensing",
+                question: "When an NFL player signs an individual endorsement contract, can they wear their NFL team's helmet and logo in the advertisement without separate permission?",
+                options: [
+                    "Yes, signing with the NFLPA includes all 32 team logos",
+                    "No, NFL team marks require separate licensing from NFL Properties",
+                    "Yes, as long as it airs on Sundays",
+                    "Only if the player is a team captain"
+                ],
+                correctIndex: 1,
+                explanation: "Similar to how collegiate athletes require separate university trademark licenses, NFL players control their personal Name, Image, and Likeness, while NFL Properties LLC owns all 32 team logos, uniforms, and helmets."
+            },
+            {
+                id: 10,
+                category: 'nflpa',
+                tag: "NFLPA & Rookie Group Licensing",
+                question: "Which annual industry event introduces newly drafted NFL rookies to trading card licensees (Panini/Topps), EA Sports Madden, and corporate sponsors under NFLPA group licensing?",
+                options: [
+                    "The NFL Scouting Combine",
+                    "The NFLPA Rookie Premiere",
+                    "The Senior Bowl",
+                    "NFL Honors"
+                ],
+                correctIndex: 1,
+                explanation: "Held annually in Los Angeles, the NFLPA Rookie Premiere convenes top drafted rookies to capture their first official NFL uniform photography for trading cards and video game likenesses."
+            },
+            {
+                id: 11,
+                category: 'nflpa',
+                tag: "NFLPA & Rookie Group Licensing",
+                question: "Unlike NCAA rules which struggle to police booster-funded NIL collectives, how does the NFL regulate third-party endorsement deals arranged by team owners?",
+                options: [
+                    "Team owners can pay unlimited side endorsements",
+                    "They are strictly policed as Salary Cap circumvention under the CBA",
+                    "They only count against the cap in the playoffs",
+                    "Rookies are exempt from salary cap rules"
+                ],
+                correctIndex: 1,
+                explanation: "Under the NFL Collective Bargaining Agreement (CBA), any outside commercial compensation arranged by an NFL club or owner for a player is strictly audited and counted against the hard NFL Salary Cap."
+            },
+            {
+                id: 12,
+                category: 'nflpa',
+                tag: "NFLPA & Rookie Group Licensing",
+                question: "How does NFL rookie compensation differ structurally from collegiate NIL collectives?",
+                options: [
+                    "NFL rookies negotiate completely uncapped contracts",
+                    "NFL rookies are slotted into a fixed 4-year Rookie Wage Scale based on draft position",
+                    "NFL rookies are only compensated through jersey royalties",
+                    "NFL rookies cannot sign endorsement deals until Year 2"
+                ],
+                correctIndex: 1,
+                explanation: "While collegiate athletes can negotiate open-market NIL packages, the 2011 NFL CBA established a fixed Rookie Wage Scale—meaning a late-round NFL selection often earns less base salary than an elite college NIL earner."
+            },
+
+            // --- MODULE: LANDMARK GRIDIRON LEGAL CASES ('lawsuits') ---
+            {
+                id: 13,
+                category: 'lawsuits',
+                tag: "Landmark Gridiron Legal Cases",
+                question: "Which former Arizona State and Nebraska quarterback filed the 2009 class-action lawsuit against the NCAA and EA Sports over uncompensated player likenesses in video games?",
+                options: [
+                    "Sam Keller",
+                    "Jake Plummer",
+                    "Brock Osweiler",
+                    "Taylor Martinez"
+                ],
+                correctIndex: 0,
+                explanation: "Former QB Sam Keller sued the NCAA, EA Sports, and the Collegiate Licensing Company in 2009 because the virtual avatars in NCAA Football replicated real players' exact jersey numbers, heights, weights, and hometowns."
+            },
+            {
+                id: 14,
+                category: 'lawsuits',
+                tag: "Landmark Gridiron Legal Cases",
+                question: "Which former USC running back and New Orleans Saints Super Bowl champion had his 2005 Heisman Trophy reinstated in 2024 following the policy shifts brought by NIL?",
+                options: [
+                    "Reggie Bush",
+                    "LenDale White",
+                    "Matt Leinart",
+                    "Carson Palmer"
+                ],
+                correctIndex: 0,
+                explanation: "In April 2024, the Heisman Trust formally reinstated Reggie Bush's 2005 Heisman Trophy, citing the fundamental transformation in collegiate athletics rules surrounding Name, Image, and Likeness."
+            },
+            {
+                id: 15,
+                category: 'lawsuits',
+                tag: "Landmark Gridiron Legal Cases",
+                question: "Former West Virginia running back Shawne Alston was the lead plaintiff in which unanimous 2021 U.S. Supreme Court ruling that accelerated the NIL era?",
+                options: [
+                    "NCAA v. Alston",
+                    "O'Bannon v. NFL",
+                    "Brady v. NFL",
+                    "House v. EA Sports"
+                ],
+                correctIndex: 0,
+                explanation: "In NCAA v. Alston (2021), the U.S. Supreme Court ruled 9-0 that NCAA caps on education-related benefits violated federal antitrust law, prompting the NCAA to adopt its interim NIL policy days later on July 1, 2021."
+            },
+            {
+                id: 16,
+                category: 'lawsuits',
+                tag: "Landmark Gridiron Legal Cases",
+                question: "In the landmark $2.8 billion House v. NCAA antitrust settlement, which former Big Ten football player served as a lead named plaintiff alongside swimmer Grant House?",
+                options: [
+                    "Tymir Oliver (Illinois DT)",
+                    "Tim Tebow",
+                    "Johnny Manziel",
+                    "Cam Newton"
+                ],
+                correctIndex: 0,
+                explanation: "Former Illinois defensive tackle Tymir Oliver and Arizona State swimmer Grant House served as lead plaintiffs in House v. NCAA, which established historical NIL back-pay damages and direct revenue-sharing frameworks."
+            },
+            {
+                id: 17,
+                category: 'lawsuits',
+                tag: "Landmark Gridiron Legal Cases",
+                question: "In 2013, which former Rutgers quarterback won a pivotal Third Circuit appellate ruling (Hart v. Electronic Arts) regarding the First Amendment and video game likenesses?",
+                options: [
+                    "Ryan Hart",
+                    "Peyton Manning",
+                    "Drew Brees",
+                    "Eli Manning"
+                ],
+                correctIndex: 0,
+                explanation: "Former Rutgers quarterback Ryan Hart prevailed in the Third Circuit Court of Appeals, establishing that EA Sports' literal digital depiction of college football players was not shielded by First Amendment transformative-use defenses."
+            },
+
+            // --- MODULE: DRAFT ECONOMICS & EA SPORTS LICENSING ('draft') ---
+            {
+                id: 18,
+                category: 'draft',
+                tag: "Draft Economics & EA Sports Licensing",
+                question: "How much base cash compensation (plus a deluxe copy of the title) did EA Sports offer every FBS football player who opted into EA Sports College Football 25?",
+                options: [
+                    "$600",
+                    "$2,500",
+                    "$10,000",
+                    "$50"
+                ],
+                correctIndex: 0,
+                explanation: "EA Sports offered a base NIL licensing fee of $600 plus a copy of College Football 25 to every FBS athlete who opted in, with over 11,000 student-athletes participating—representing the largest single NIL group licensing rollout in history."
+            },
+            {
+                id: 19,
+                category: 'draft',
+                tag: "Draft Economics & EA Sports Licensing",
+                question: "Which former Oregon Ducks quarterback—drafted 12th overall by the Denver Broncos in 2024—utilized NIL partnerships during his 5th collegiate season in Eugene?",
+                options: [
+                    "Bo Nix",
+                    "Justin Herbert",
+                    "Marcus Mariota",
+                    "Dillon Gabriel"
+                ],
+                correctIndex: 0,
+                explanation: "Bo Nix combined an additional year of NCAA eligibility with Oregon's NIL ecosystem (including agreements with Bose, Topps, and Bojangles) before becoming a first-round NFL Draft selection."
+            },
+            {
+                id: 20,
+                category: 'draft',
+                tag: "Draft Economics & EA Sports Licensing",
+                question: "How has the introduction of collegiate NIL impacted the NFL Draft's early-entry underclassman pool since 2021?",
+                options: [
+                    "Record highs of underclassmen declaring early",
+                    "A sharp decline in underclassmen declaring early, as Day 2/3 prospects earn more staying in college",
+                    "NFL teams are no longer permitted to draft juniors",
+                    "First-round selections now bypass the NFL Draft"
+                ],
+                correctIndex: 1,
+                explanation: "The 2024 NFL Draft recorded the lowest number of early-entry underclassmen in over a decade (58 players), as projected mid-to-late round picks often command higher guaranteed income via collegiate NIL than NFL rookie minimum salaries."
+            },
+            {
+                id: 21,
+                category: 'draft',
+                tag: "Draft Economics & EA Sports Licensing",
+                question: "Which former Washington Huskies quarterback—drafted 8th overall by the Atlanta Falcons in 2024—signed NIL deals with Adidas and Seattle-area brands after electing to return for his final college season?",
+                options: [
+                    "Michael Penix Jr.",
+                    "Jake Browning",
+                    "Jacob Eason",
+                    "Sam Huard"
+                ],
+                correctIndex: 0,
+                explanation: "Michael Penix Jr. bypassed the 2023 NFL Draft to return to Washington, securing national NIL agreements with Adidas and Panini before elevating his draft stock into the top 10."
+            },
+            {
+                id: 22,
+                category: 'draft',
+                tag: "Draft Economics & EA Sports Licensing",
+                question: "Under current NCAA NIL bylaws, for what specific purpose are collegiate student-athletes permitted to hire certified representation without forfeiting eligibility?",
+                options: [
+                    "To negotiate their future NFL rookie contract prior to the draft",
+                    "To negotiate and manage NIL endorsement, marketing, and licensing agreements",
+                    "Because NCAA rules prohibit student-athletes from negotiating independently",
+                    "To select which NFL franchise drafts them"
+                ],
+                correctIndex: 1,
+                explanation: "NCAA NIL policies permit student-athletes to retain professional agents or attorneys specifically for NIL marketing and commercial representation while preserving collegiate eligibility."
+            }
+        ];
+
+        // ==========================================
+        // 2. APPLICATION STATE
+        // ==========================================
+        const state = {
+            currentCategory: 'all',
+            questions: [],
+            currentIndex: 0,
+            masteryPoints: 0,
+            consecutiveCorrect: 0,
+            bestConsecutive: 0,
+            correctCount: 0,
+            timedExamMode: true,
+            timerInterval: null,
+            timeRemaining: 20,
+            maxTime: 20,
+            answered: false,
+            bestAssessment: parseInt(localStorage.getItem('nil_study_module_best') || '0', 10)
+        };
+
+        const MODULE_NAMES = {
+            all: 'All-Pro Comprehensive Review',
+            stars: 'NFL Stars & Collegiate NIL Valuation',
+            nflpa: 'NFLPA & Rookie Group Licensing',
+            lawsuits: 'Landmark Gridiron Legal Cases',
+            draft: 'Draft Economics & EA Sports Licensing'
+        };
+
+        // ==========================================
+        // 3. INITIALIZATION & UI HELPERS
+        // ==========================================
+        document.addEventListener('DOMContentLoaded', () => {
+            updateBestAssessmentDisplay();
+            
+            const timedToggle = document.getElementById('timed-exam-toggle');
+            const timedDesc = document.getElementById('timed-mode-desc');
+            
+            timedToggle.addEventListener('change', (e) => {
+                state.timedExamMode = e.target.checked;
+                if (state.timedExamMode) {
+                    timedDesc.innerHTML = '<strong class="text-slate-200">20s Assessment Timer ON:</strong> Prompt responses earn up to +50 efficiency mastery points.';
+                } else {
+                    timedDesc.innerHTML = '<strong class="text-slate-200">Self-Paced Study Mode:</strong> Review every legal and economic case study with no timer pressure.';
+                }
+            });
+        });
+
+        function updateBestAssessmentDisplay() {
+            document.getElementById('best-mastery-display').textContent = state.bestAssessment.toLocaleString();
+        }
+
+        function showToast(message) {
+            const toast = document.getElementById('toast-box');
+            document.getElementById('toast-message').textContent = message;
+            toast.classList.remove('translate-y-20', 'opacity-0');
+            setTimeout(() => {
+                toast.classList.add('translate-y-20', 'opacity-0');
+            }, 3000);
+        }
+
+        function switchView(viewId) {
+            ['view-home', 'view-assessment', 'view-results'].forEach(id => {
+                document.getElementById(id).classList.add('hidden');
+            });
+            document.getElementById(viewId).classList.remove('hidden');
+            
+            const liveHud = document.getElementById('live-hud');
+            if (viewId === 'view-assessment') {
+                liveHud.classList.remove('hidden');
+            } else {
+                liveHud.classList.add('hidden');
+            }
+        }
+
+        function resetToHome() {
+            clearInterval(state.timerInterval);
+            switchView('view-home');
+        }
+
+        function shuffleArray(array) {
+            const arr = [...array];
+            for (let i = arr.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [arr[i], arr[j]] = [arr[j], arr[i]];
+            }
+            return arr;
+        }
+
+        // ==========================================
+        // 4. INTERACTIVE KNOWLEDGE CHECK ENGINE
+        // ==========================================
+        function startAssessment(category) {
+            state.currentCategory = category;
+            state.timedExamMode = document.getElementById('timed-exam-toggle').checked;
+            
+            // Filter questions by curriculum module
+            let pool = category === 'all' 
+                ? STUDY_QUESTION_BANK 
+                : STUDY_QUESTION_BANK.filter(q => q.category === category);
+            
+            // Randomize and select up to 8 case questions per module
+            state.questions = shuffleArray(pool).slice(0, 8);
+            state.currentIndex = 0;
+            state.masteryPoints = 0;
+            state.consecutiveCorrect = 0;
+            state.bestConsecutive = 0;
+            state.correctCount = 0;
+            
+            updateHUD();
+            document.getElementById('module-category-badge').innerHTML = `<i class="fa-solid fa-book-open"></i> ${MODULE_NAMES[category].toUpperCase()}`;
+            
+            const timerContainer = document.getElementById('timer-container');
+            if (state.timedExamMode) {
+                timerContainer.classList.remove('hidden');
+            } else {
+                timerContainer.classList.add('hidden');
+            }
+
+            switchView('view-assessment');
+            renderQuestion();
+        }
+
+        function restartSameModule() {
+            startAssessment(state.currentCategory);
+        }
+
+        function updateHUD() {
+            document.getElementById('hud-mastery').textContent = state.masteryPoints.toLocaleString();
+            document.getElementById('hud-consecutive').textContent = state.consecutiveCorrect;
+        }
+
+        function renderQuestion() {
+            clearInterval(state.timerInterval);
+            state.answered = false;
+            
+            const q = state.questions[state.currentIndex];
+            const total = state.questions.length;
+            
+            // Update counters and progress bar
+            document.getElementById('question-counter').textContent = `${state.currentIndex + 1} / ${total}`;
+            document.getElementById('progress-bar').style.width = `${((state.currentIndex + 1) / total) * 100}%`;
+            document.getElementById('question-tag').textContent = q.tag;
+            document.getElementById('question-text').textContent = q.question;
+            
+            // Hide case study explanation box
+            const expBox = document.getElementById('explanation-box');
+            expBox.classList.add('hidden');
+            
+            // Render multiple choice options
+            const optionsContainer = document.getElementById('options-container');
+            optionsContainer.innerHTML = '';
+            const letters = ['A', 'B', 'C', 'D'];
+            
+            q.options.forEach((optionText, idx) => {
+                const btn = document.createElement('button');
+                btn.className = 'option-btn w-full text-left p-4 rounded-2xl bg-campus-950/90 hover:bg-campus-800 border border-slate-800 hover:border-slate-600 transition-all duration-150 flex items-center gap-3.5 group focus:outline-none';
+                btn.onclick = () => handleAnswer(idx);
+                
+                btn.innerHTML = `
+                    <span class="option-letter w-8 h-8 rounded-lg bg-slate-800 group-hover:bg-slate-700 text-slate-300 font-metric font-bold text-sm flex items-center justify-center shrink-0 transition-colors">
+                        ${letters[idx]}
+                    </span>
+                    <span class="text-sm sm:text-base font-medium text-slate-200 group-hover:text-white leading-snug">${optionText}</span>
+                `;
+                optionsContainer.appendChild(btn);
+            });
+
+            // Start Assessment Timer if Timed Exam Mode is enabled
+            if (state.timedExamMode) {
+                startTimer();
+            }
+        }
+
+        function startTimer() {
+            state.timeRemaining = state.maxTime;
+            const timerBar = document.getElementById('timer-bar');
+            const timerText = document.getElementById('timer-text');
+            
+            timerBar.style.width = '100%';
+            timerBar.className = 'h-full bg-amber-400 transition-all duration-100 linear rounded-full';
+            timerText.textContent = `${state.maxTime}s`;
+            timerText.className = 'font-metric font-bold text-sm text-amber-400 w-8 text-right';
+
+            const startTime = Date.now();
+            state.timerInterval = setInterval(() => {
+                const elapsed = (Date.now() - startTime) / 1000;
+                state.timeRemaining = Math.max(0, state.maxTime - elapsed);
+                
+                const pct = (state.timeRemaining / state.maxTime) * 100;
+                timerBar.style.width = `${pct}%`;
+                timerText.textContent = `${Math.ceil(state.timeRemaining)}s`;
+
+                if (state.timeRemaining <= 5) {
+                    timerBar.classList.remove('bg-amber-400');
+                    timerBar.classList.add('bg-rose-500');
+                    timerText.classList.remove('text-amber-400');
+                    timerText.classList.add('text-rose-400');
+                }
+
+                if (state.timeRemaining <= 0) {
+                    clearInterval(state.timerInterval);
+                    handleAnswer(-1); // Time expired
+                }
+            }, 100);
+        }
+
+        function handleAnswer(selectedIndex) {
+            if (state.answered) return;
+            state.answered = true;
+            clearInterval(state.timerInterval);
+
+            const q = state.questions[state.currentIndex];
+            const isCorrect = selectedIndex === q.correctIndex;
+            const optionBtns = document.querySelectorAll('.option-btn');
+
+            // Style buttons to reveal correct/incorrect selections
+            optionBtns.forEach((btn, idx) => {
+                btn.disabled = true;
+                btn.classList.remove('hover:bg-campus-800', 'hover:border-slate-600');
+                const letterBadge = btn.querySelector('.option-letter');
+
+                if (idx === q.correctIndex) {
+                    btn.classList.remove('bg-campus-950/90', 'border-slate-800');
+                    btn.classList.add('bg-emeraldBiz-500/15', 'border-emeraldBiz-500');
+                    letterBadge.classList.remove('bg-slate-800', 'text-slate-300');
+                    letterBadge.classList.add('bg-emeraldBiz-500', 'text-campus-950');
+                    letterBadge.innerHTML = '<i class="fa-solid fa-check"></i>';
+                } else if (idx === selectedIndex && !isCorrect) {
+                    btn.classList.remove('bg-campus-950/90', 'border-slate-800');
+                    btn.classList.add('bg-rose-500/15', 'border-rose-500', 'animate-shake');
+                    letterBadge.classList.remove('bg-slate-800', 'text-slate-300');
+                    letterBadge.classList.add('bg-rose-500', 'text-white');
+                    letterBadge.innerHTML = '<i class="fa-solid fa-xmark"></i>';
+                } else {
+                    btn.classList.add('opacity-50');
+                }
+            });
+
+            // Mastery Points & Consecutive Correct Calculations
+            const expBox = document.getElementById('explanation-box');
+            const expIcon = document.getElementById('explanation-icon');
+            const expTitle = document.getElementById('explanation-title');
+            const expText = document.getElementById('explanation-text');
+
+            expBox.classList.remove('hidden', 'bg-emeraldBiz-500/10', 'border-emeraldBiz-500/40', 'bg-rose-500/10', 'border-rose-500/40');
+
+            if (isCorrect) {
+                state.correctCount++;
+                state.consecutiveCorrect++;
+                if (state.consecutiveCorrect > state.bestConsecutive) state.bestConsecutive = state.consecutiveCorrect;
+
+                // Base 100 + Consecutive Mastery Bonus (up to +50) + Efficiency Bonus (up to +50)
+                const consecutiveBonus = Math.min(50, (state.consecutiveCorrect - 1) * 15);
+                const efficiencyBonus = state.timedExamMode ? Math.round((state.timeRemaining / state.maxTime) * 50) : 0;
+                const pointsEarned = 100 + consecutiveBonus + efficiencyBonus;
+                state.masteryPoints += pointsEarned;
+
+                expBox.classList.add('bg-emeraldBiz-500/10', 'border-emeraldBiz-500/40');
+                expIcon.className = 'w-8 h-8 rounded-lg bg-emeraldBiz-500/20 text-emeraldBiz-400 flex items-center justify-center shrink-0 mt-0.5 text-sm';
+                expIcon.innerHTML = '<i class="fa-solid fa-circle-check"></i>';
+                expTitle.className = 'font-bold text-sm uppercase tracking-wider text-emeraldBiz-400';
+                expTitle.textContent = `Correct Analysis (+${pointsEarned} Mastery Points)`;
+            } else {
+                state.consecutiveCorrect = 0;
+                expBox.classList.add('bg-rose-500/10', 'border-rose-500/40');
+                expIcon.className = 'w-8 h-8 rounded-lg bg-rose-500/20 text-rose-400 flex items-center justify-center shrink-0 mt-0.5 text-sm';
+                expIcon.innerHTML = selectedIndex === -1 ? '<i class="fa-solid fa-clock"></i>' : '<i class="fa-solid fa-circle-xmark"></i>';
+                expTitle.className = 'font-bold text-sm uppercase tracking-wider text-rose-400';
+                expTitle.textContent = selectedIndex === -1 ? 'Time Expired — Review Case Note' : 'Incorrect Selection — Review Case Note';
+            }
+
+            expText.textContent = q.explanation;
+            updateHUD();
+
+            // Update Next Button label on final question
+            const nextBtn = document.getElementById('next-btn');
+            if (state.currentIndex === state.questions.length - 1) {
+                nextBtn.innerHTML = '<span>View Study Summary</span> <i class="fa-solid fa-clipboard-check"></i>';
+            } else {
+                nextBtn.innerHTML = '<span>Next Question</span> <i class="fa-solid fa-arrow-right"></i>';
+            }
+        }
+
+        function nextQuestion() {
+            if (state.currentIndex < state.questions.length - 1) {
+                state.currentIndex++;
+                renderQuestion();
+            } else {
+                showResults();
+            }
+        }
+
+        // ==========================================
+        // 5. STUDY SUMMARY REPORT & PERSISTENCE
+        // ==========================================
+        function showResults() {
+            switchView('view-results');
+
+            const total = state.questions.length;
+            const accuracy = Math.round((state.correctCount / total) * 100);
+
+            document.getElementById('final-mastery').textContent = state.masteryPoints.toLocaleString();
+            document.getElementById('final-accuracy').textContent = `${accuracy}%`;
+            document.getElementById('final-consecutive').textContent = state.bestConsecutive;
+
+            // Update local best assessment record
+            if (state.masteryPoints > state.bestAssessment) {
+                state.bestAssessment = state.masteryPoints;
+                localStorage.setItem('nil_study_module_best', state.bestAssessment.toString());
+                updateBestAssessmentDisplay();
+            }
+
+            // Academic Mastery Tier Classification
+            const tierTag = document.getElementById('result-tier-tag');
+            const headline = document.getElementById('result-headline');
+            const subtext = document.getElementById('result-subtext');
+
+            if (accuracy >= 85) {
+                tierTag.textContent = 'SUMMA CUM LAUDE & SPORTS LAW SCHOLAR';
+                headline.textContent = 'Distinguished Mastery!';
+                subtext.textContent = 'You demonstrated comprehensive command of collegiate NIL valuations, NFLPA group licensing, and Supreme Court antitrust precedents.';
+                if (typeof confetti === 'function') {
+                    confetti({ particleCount: 90, spread: 70, origin: { y: 0.6 } });
+                }
+            } else if (accuracy >= 60) {
+                tierTag.textContent = 'HONORS STANDING';
+                headline.textContent = 'Proficient Comprehension!';
+                subtext.textContent = 'Solid grasp of how collegiate Name, Image, and Likeness contracts transition into NFLPA licensing and rookie wage structures.';
+            } else {
+                tierTag.textContent = 'FOUNDATIONAL REVIEW';
+                headline.textContent = 'Recommended Case Study Review';
+                subtext.textContent = 'Review the case notes on NFLPA group licensing thresholds and landmark antitrust court rulings, then retake the module.';
+            }
+        }
+
+        function copySummaryReport() {
+            const total = state.questions.length;
+            const accuracy = Math.round((state.correctCount / total) * 100);
+            const moduleTitle = MODULE_NAMES[state.currentCategory];
+            
+            const shareText = `📚 Sports Business & NIL Law — Study Summary\n📋 Module: ${moduleTitle}\n🎓 Mastery Points: ${state.masteryPoints.toLocaleString()} PTS\n✅ Accuracy: ${state.correctCount}/${total} (${accuracy}%)\n📈 Best Consecutive Correct: ${state.bestConsecutive}`;
+
+            // Fallback-safe clipboard copy using document.execCommand('copy')
+            const tempInput = document.createElement('textarea');
+            tempInput.value = shareText;
+            document.body.appendChild(tempInput);
+            tempInput.select();
+            try {
+                document.execCommand('copy');
+                showToast('Study summary report copied to clipboard!');
+            } catch (err) {
+                showToast('Unable to copy study summary.');
+            }
+            document.body.removeChild(tempInput);
+        }
+    </script>
+</body>
+</html>
